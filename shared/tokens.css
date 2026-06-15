@@ -1,0 +1,91 @@
+/* ============================================================
+   三资管理助手 · 设计令牌 (Design Tokens)
+   视觉方向：政务公文 / 档案编辑风 —— 克制、权威、可信
+   - 衬线标题(宋体系) + 无衬线正文；近直角；扁平描边；纸感底色；金额用表格数字
+   - 语义化变量：页面只引用 var(--c-primary) 等，绝不写死品牌色
+   - 3 套主题：html[data-theme="green|blue|red"]，默认 green(惠农绿)
+   - 适老化字号：html[data-fontscale="large"] 整体放大一档
+   ============================================================ */
+
+:root {
+  /* —— 字体 —— */
+  /* 标题用衬线(公文/档案的权威感)，正文用清晰无衬线；本机若无中文衬线会回退 */
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", STSong, STZhongsong,
+    SimSun, "宋体", "AR PL UMing CN", Georgia, serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC",
+    "Hiragino Sans GB", "WenQuanYi Zen Hei", "Droid Sans Fallback", -apple-system, sans-serif;
+
+  /* —— 字号(适老化基准：正文≥18 按钮≥20) —— */
+  --fs-300: 14px; --fs-400: 16px; --fs-500: 18px; --fs-600: 20px;
+  --fs-700: 24px; --fs-800: 30px; --fs-900: 38px;
+  --lh-tight: 1.28; --lh-normal: 1.62;
+
+  /* —— 间距 —— */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 40px; --sp-9: 56px;
+
+  /* —— 圆角（收小，求庄重直角感）—— */
+  --r-sm: 2px; --r-md: 3px; --r-lg: 4px; --r-xl: 6px; --r-pill: 999px;
+
+  /* —— 阴影（扁平：以描边分隔为主，浮层才用阴影）—— */
+  --sh-1: 0 1px 0 rgba(20, 26, 22, .03);
+  --sh-2: 0 1px 2px rgba(20, 26, 22, .06);
+  --sh-3: 0 8px 28px rgba(20, 26, 22, .18);
+
+  /* —— 布局尺寸 —— */
+  --maxw-content: 1200px; --maxw-read: 840px;
+  --sidenav-w: 248px; --topbar-h: 68px; --m-top-h: 56px; --m-tab-h: 66px;
+
+  /* —— 层级 —— */
+  --z-nav: 100; --z-sticky: 200; --z-fab: 700; --z-sheet: 800; --z-modal: 900; --z-toast: 1000;
+  --tap: 48px;
+}
+
+/* 适老化：放大一档 */
+html[data-fontscale="large"] {
+  --fs-300: 16px; --fs-400: 18px; --fs-500: 21px; --fs-600: 23px;
+  --fs-700: 28px; --fs-800: 34px; --fs-900: 44px;
+}
+
+/* ===================== 主题：惠农绿（默认 · 深墨绿+纸感）===================== */
+:root,
+html[data-theme="green"] {
+  --c-primary: #16713D; --c-primary-700: #0F5530; --c-primary-050: #E7F0E9; --c-on-primary: #FFFFFF;
+  --c-accent: #B5602A; --c-accent-700: #8E4A1E; --c-accent-050: #F3EAE0;   /* 陶土橙：克制提醒 */
+  --c-danger: #A8321C; --c-danger-700: #842413; --c-danger-050: #F3E5E1;
+  --c-success: #16713D; --c-warn: #9A6B12; --c-warn-050: #F2ECDB;
+  --c-bg: #F4F2EB; --c-surface: #FFFFFF; --c-surface-2: #ECEAE0;
+  --c-text: #1C2420; --c-text-weak: #545C56; --c-text-faint: #888E86;
+  --c-border: #D9D6CB; --c-border-strong: #BFC0B3; --c-link: #14507F;
+  --grad-hero: #123F25;   /* 深墨绿实底（替代渐变）*/
+  --c-seal: #A8321C;      /* 印章红点缀 */
+}
+
+/* ===================== 主题：政务蓝（深藏青+冷纸）===================== */
+html[data-theme="blue"] {
+  --c-primary: #114A80; --c-primary-700: #0C3559; --c-primary-050: #E6EDF4; --c-on-primary: #FFFFFF;
+  --c-accent: #B5602A; --c-accent-700: #8E4A1E; --c-accent-050: #F3EAE0;
+  --c-danger: #A8321C; --c-danger-700: #842413; --c-danger-050: #F3E5E1;
+  --c-success: #16713D; --c-warn: #9A6B12; --c-warn-050: #F2ECDB;
+  --c-bg: #F1F3F5; --c-surface: #FFFFFF; --c-surface-2: #E7EBEF;
+  --c-text: #1A222C; --c-text-weak: #515964; --c-text-faint: #868D96;
+  --c-border: #D5D9DE; --c-border-strong: #BCC3CB; --c-link: #0C467F;
+  --grad-hero: #0C3357; --c-seal: #A8321C;
+}
+
+/* ===================== 主题：党政红（深官红+象牙纸）===================== */
+html[data-theme="red"] {
+  --c-primary: #9C2A23; --c-primary-700: #7C1E18; --c-primary-050: #F2E7E4; --c-on-primary: #FFFFFF;
+  --c-accent: #A77A1E; --c-accent-700: #835F12; --c-accent-050: #F3ECD8;   /* 金 */
+  --c-danger: #8F3A12; --c-danger-700: #6F2C0C; --c-danger-050: #F2E7DE;
+  --c-success: #16713D; --c-warn: #9A6B12; --c-warn-050: #F2ECDB;
+  --c-bg: #F5F1EB; --c-surface: #FFFFFF; --c-surface-2: #EEE6DF;
+  --c-text: #261E1C; --c-text-weak: #645853; --c-text-faint: #968A85;
+  --c-border: #E0D6CE; --c-border-strong: #CDBEB5; --c-link: #14507F;
+  --grad-hero: #7C1E18; --c-seal: #9C2A23;
+}
+
+/* 移动/窄屏：圆角再收小一档，更显紧凑利落（安卓端） */
+@media (max-width: 768px) {
+  :root { --r-sm: 1px; --r-md: 2px; --r-lg: 3px; --r-xl: 4px; }
+}
