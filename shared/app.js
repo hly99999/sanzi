@@ -142,7 +142,7 @@
     });
 
     // —— 顶栏“我的资料”：点击角色/地区标识可设置并记住 ——
-    var ROLES = ['村报账员', '村三资专干', '村会计', '村干部'];
+    var ROLES = ['村三资专干', '村报账员', '村会计', '村干部'];
     var REGIONS = ['湖南 · 中方县', '北京 · 房山区', '浙江 · 安吉县', '广东 · 清远市'];
     var pget = function (k, d) { return getStore('sanzi-' + k) || d; };
     function topChips() { return document.querySelectorAll('.pc-topbar .rolechip, .m-topbar .rolechip'); }

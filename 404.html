@@ -1,1 +1,19 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=/sanzi/"><title>跳转中…</title></head><body style="font-family:sans-serif;padding:40px">页面不存在，正在返回 <a href="/sanzi/">三资管理助手首页</a>…</body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跳转中…</title>
+<script>
+  // 找到当前路径里最近的 "上传/" 或最外层 index.html，相对跳过去
+  (function () {
+    var p = location.pathname.replace(/\/[^\/]*$/, '/');
+    location.replace(p + 'index.html');
+  })();
+</script>
+<meta http-equiv="refresh" content="1; url=./index.html">
+</head>
+<body style="font-family:sans-serif;padding:40px">
+  页面不存在，正在返回 <a href="./index.html">三资管理助手首页</a>…
+</body>
+</html>
